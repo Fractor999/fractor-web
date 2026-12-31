@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><title>Administrar · FRACTOR</title></head><body><section><h2>Panel de administración</h2>
+<p>Cada persona entra con su propio token de GitHub (permiso Contents: lectura y escritura). El token no se guarda.</p>
+<input id="r" placeholder="usuario/repositorio"><input id="k" type="password" placeholder="Token de GitHub"><button class="btn" id="load">Cargar</button>
+<textarea id="j" rows="18" aria-label="Contenido (apps, news, faq)" style="margin-top:12px;font-family:monospace"></textarea><button class="btn" id="save">Publicar cambios</button><p id="o" role="status"></p></section>
+<script>
+const $=i=>document.getElementById(i);let sha;
+async function api(o){const r=await fetch('https://api.github.com/repos/'+$('r').value.trim()+'/contents/data.json',{cache:'no-store',...o,headers:{Authorization:'Bearer '+$('k').value.trim()}});if(!r.ok)throw Error('GitHub respondió '+r.status);return r.json()}
+$('load').onclick=async()=>{try{const f=await api();sha=f.sha;$('j').value=new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));$('o').textContent='Cargado'}catch(e){$('o').textContent=e.message}};
+$('save').onclick=async()=>{try{if(!sha)throw Error('Primero pulsa Cargar');const d=JSON.parse($('j').value);if(![d.apps,d.news,d.faq].every(Array.isArray))throw Error('Faltan apps, news o faq');let s='';new TextEncoder().encode(JSON.stringify(d,null,2)).forEach(b=>s+=String.fromCharCode(b));const f=await api({method:'PUT',body:JSON.stringify({message:'Actualizar contenido',content:btoa(s),sha})});sha=f.content.sha;$('o').textContent='Publicado. Tarda un momento en verse.'}catch(e){$('o').textContent=e.message}};
+</script></body></html>
