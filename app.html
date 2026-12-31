@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha de aplicación de Fractor. Consulta funciones, requisitos y descargas.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Aplicación · FRACTOR</title>
+</head>
+<body class="detail-page">
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/fractor-logo-02.png" alt="" width="64" height="40"><span>FRACTOR</span></a>
+    <nav aria-label="Navegación principal"><a href="index.html#apps">Aplicaciones</a><a href="index.html#news">Novedades</a><a class="nav-contact" href="index.html#contacto">Contacto ↗</a></nav>
+  </div></header>
+  <main id="contenido">
+    <div id="detail-error" class="wrap section" hidden><h1>Ficha no encontrada</h1><p><a href="index.html#apps">Volver al catálogo</a></p></div>
+    <article id="detail-content" hidden>
+      <section class="product-hero"><div class="wrap product-layout">
+        <div class="product-copy">
+          <a class="back-link" href="index.html#apps">← Todas las aplicaciones</a>
+          <div class="eyebrow">FRACTOR / APLICACIÓN</div>
+          <h1 id="product-name"></h1><p id="product-description"></p>
+          <div class="product-actions"><a id="product-download" class="button primary" hidden>Descargar ↓</a><span id="download-pending" class="pending-label">Descarga pendiente de publicación</span><a class="text-link" href="#funciones">Ver funciones →</a></div>
+        </div>
+        <div class="product-art"><div class="product-orbits" aria-hidden="true"></div><img id="product-image" alt="" width="256" height="256"></div>
+      </div></section>
+      <section class="section wrap" id="funciones">
+        <div class="section-head"><div><div class="eyebrow">Funciones</div><h2>Qué incluye</h2></div></div>
+        <div class="feature-grid" id="feature-list"></div>
+      </section>
+      <section class="section band"><div class="wrap product-specs">
+        <div><div class="eyebrow">Información</div><h2>Requisitos</h2></div>
+        <dl id="product-facts"></dl>
+      </div></section>
+      <section class="section wrap"><div class="section-head"><div><div class="eyebrow">Catálogo</div><h2>Otras aplicaciones</h2></div></div><div id="related-apps" class="related-apps"></div></section>
+    </article>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="index.html">FRACTOR</a><span>© <span id="detail-year"></span> Caja APK</span><a href="index.html#contacto">Contacto</a></div></footer>
+  <script src="product.js" defer></script>
+</body>
+</html>
